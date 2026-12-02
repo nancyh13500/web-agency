@@ -1,14 +1,16 @@
+// Apparition de l'image des services quand elle arrive à l'écran
+const imgServices = document.getElementById('imgServices');
 
-let playOnce = true;
-
-window.addEventListener("scroll", () => {
-
-    let scrollValue =
-        (window.scrollY + window.innerHeight) / document.body.offsetHeight;
-    // console.log(scrollValue);
-    // Image
-    if (scrollValue > 0.45) {
-        imgServices.style.opacity = 1;
-        imgServices.style.transform = "none";
-    }
-});
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                imgServices.classList.add('visible');
+                observer.disconnect();
+            }
+        });
+    }, { threshold: 0.2 });
+    observer.observe(imgServices);
+} else {
+    imgServices.classList.add('visible');
+}

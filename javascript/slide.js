@@ -1,57 +1,21 @@
+// Carrousel de la bannière
 const imgBan = document.querySelector('.ban');
-const images = document.querySelectorAll('.ban img');
+const slides = document.querySelectorAll('.ban img');
 const prev = document.querySelector('.prev');
 const next = document.querySelector('.next');
 
 let currentImg = 0;
-let imageWidth = images[0].clientWidth;
+let autoSlide;
 
-window.addEventListener('resize', () => {
-    imageWidth = images[0].clientWidth;
-});
-
+// Le déplacement se fait en % : il reste juste quelle que soit la taille de l'écran
 function updateImg() {
-    if (currentImg >= images.length) {
+    if (currentImg >= slides.length) {
         currentImg = 0;
     } else if (currentImg < 0) {
-        currentImg = images.length - 1;
+        currentImg = slides.length - 1;
     }
-
-    imgBan.style.transform = `translateX(-${currentImg * imageWidth}px)`;
+    imgBan.style.transform = `translateX(-${currentImg * (100 / slides.length)}%)`;
 }
-
-prev.addEventListener('click', () => {
-    currentImg--;
-    updateImg();
-});
-
-next.addEventListener('click', () => {
-    currentImg++;
-    updateImg();
-});
-
-// Ajustement du temps de transition automatique
-let autoSlide = setInterval(() => {
-    currentImg++;
-    updateImg();
-}, 5000);
-
-// Reset l'intervalle quand on clique
-prev.addEventListener('click', () => {
-    clearInterval(autoSlide);
-    autoSlide = setInterval(() => {
-        currentImg++;
-        updateImg();
-    }, 5000);
-});
-
-next.addEventListener('click', () => {
-    clearInterval(autoSlide);
-    autoSlide = setInterval(() => {
-        currentImg++;
-        updateImg();
-    }, 5000);
-});
 
 function resetAutoSlide() {
     clearInterval(autoSlide);
@@ -61,5 +25,18 @@ function resetAutoSlide() {
     }, 5000);
 }
 
+prev.addEventListener('click', () => {
+    currentImg--;
+    updateImg();
+    resetAutoSlide();
+});
+
+next.addEventListener('click', () => {
+    currentImg++;
+    updateImg();
+    resetAutoSlide();
+});
+
 // Initialisation
 updateImg();
+resetAutoSlide();
