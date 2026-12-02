@@ -1,0 +1,7 @@
+# Netlify CLI
+.netlify/
+
+# Éditeurs / outils locaux
+.qodo/
+.DS_Store
+Thumbs.db

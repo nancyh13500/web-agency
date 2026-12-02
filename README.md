@@ -52,6 +52,19 @@ Le site est prêt à l'emploi. Pour le modifier :
 - **Contenu** : Modifiez `index.html`
 - **Fonctionnalités** : Ajustez les scripts dans `javascript/`
 
+## ☁️ Déploiement (Netlify)
+
+Le site est statique : aucune étape de build. La configuration se trouve dans `netlify.toml`.
+
+1. Sur [app.netlify.com](https://app.netlify.com), cliquez sur **Add new site → Import an existing project**
+2. Choisissez **GitHub** puis le dépôt `web-agency`
+3. Branche à déployer : `main` — Build command : *(vide)* — Publish directory : `.`
+4. Cliquez sur **Deploy**
+
+Chaque `git push` sur `main` redéploie automatiquement le site.
+
+Le formulaire de contact utilise **Netlify Forms** : les messages reçus apparaissent dans l'onglet **Forms** du tableau de bord Netlify (activer la détection des formulaires si nécessaire).
+
 ## 🌐 Sections du site
 
 1. **Bannière** : Présentation principale avec slider

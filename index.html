@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Webagency</title>
-  <link rel="icon" type="image/png" href="images/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="webagency_images/images/favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
@@ -252,26 +252,28 @@
       <h3>WebAgency SAS</h3>
       <address>
         <p>25 rue d'Hauteville 75010 Paris</p>
-        <p>Tél : <a href="+3312345678">+3312345678</a></p>
+        <p>Tél : <a href="tel:+3312345678">+3312345678</a></p>
       </address>
 
-      <form action="">
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Ne pas remplir : <input name="bot-field" /></label></p>
         <div class="div_input">
           <label for="nom"></label>
-          <input type="text" id="name" placeholder="Nom" required />
+          <input type="text" id="nom" name="nom" placeholder="Nom" required />
         </div>
         <div class="div_input">
           <label for="email"></label>
-          <input type="email" placeholder="Email" required />
+          <input type="email" id="email" name="email" placeholder="Email" required />
           <!--requiered pour le mettre en obligatoire-->
         </div>
         <div class="div_input">
           <label for="sujet"></label>
-          <input type="text" placeholder="Sujet" required />
+          <input type="text" id="sujet" name="sujet" placeholder="Sujet" required />
         </div>
         <div class="div_input">
           <label for="message"></label>
-          <textarea name="message" rows="7" placeholder="Message"></textarea>
+          <textarea id="message" name="message" rows="7" placeholder="Message"></textarea>
         </div>
         <div class="div_input">
           <input type="submit" value="Send Message" id="form_btn" />
