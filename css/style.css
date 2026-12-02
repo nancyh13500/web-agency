@@ -398,9 +398,11 @@ header nav a:hover {
 /*Fin section projets*/
 
 /*Section portfolio*/
+/* Flex centré : les cartes restent au milieu même quand le filtre en masque */
 .card {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
   padding-bottom: 40px;
 }
@@ -408,6 +410,7 @@ header nav a:hover {
 .card figure {
   position: relative;
   overflow: hidden;
+  flex: 0 1 300px;
 }
 
 .card figure[hidden] {
@@ -714,8 +717,8 @@ footer {
     padding-top: 10px;
   }
 
-  .card {
-    grid-template-columns: 1fr;
+  .card figure {
+    flex-basis: 100%;
   }
 
   .filtre_btn {
