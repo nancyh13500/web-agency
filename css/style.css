@@ -312,18 +312,25 @@ header nav a:hover {
   color: var(--bleu);
 }
 
+/* Le cercle ne tourne plus : seul le point fait le tour (sinon l'icône tournait aussi) */
 .icone_circle {
   width: 70px;
   height: 70px;
   border: 2px solid lightgrey;
   border-radius: 50%;
   position: relative;
-  animation: spin 5s linear infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.points {
+/* Le point part du centre du cercle et orbite sur la bordure (rayon 34px) */
+.icone_circle .points {
   position: absolute;
-  top: 7px;
+  top: 50%;
+  left: 50%;
+  padding: 0;
+  animation: orbit 5s linear infinite;
 }
 
 .fa-circle {
@@ -331,17 +338,21 @@ header nav a:hover {
   padding: 0 5px;
 }
 
-.fa-chart-line,
-.fa-cubes,
-.fa-chart-pie {
-  position: absolute;
-  top: 32px;
-  left: 20px;
+@keyframes orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg) translateX(34px);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg) translateX(34px);
+  }
 }
 
-@keyframes spin {
-  100% {
-    transform: rotate(360deg);
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+  .icone_circle .points {
+    animation: none;
+    transform: translate(-50%, -50%) translateY(-34px);
   }
 }
 
