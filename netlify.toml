@@ -1,0 +1,29 @@
+# Configuration Netlify - site statique (aucune étape de build)
+[build]
+  publish = "."
+  command = ""
+
+# En-têtes de sécurité appliqués à toutes les pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Mise en cache longue des images
+[[headers]]
+  for = "/webagency_images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# CSS et JS : revalidés à chaque visite pour voir les mises à jour tout de suite
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/javascript/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
