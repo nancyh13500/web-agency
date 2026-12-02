@@ -460,7 +460,8 @@ header nav a:hover {
 .fa-eye {
   position: absolute;
   top: -22px;
-  left: calc(50% - 22px);
+  /* Aligné à gauche, sur le même bord que le texte de la légende (padding 10px) */
+  left: 10px;
   color: white;
   border: 6px solid var(--bleu);
   background-color: var(--bleu);
